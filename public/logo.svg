@@ -1,0 +1,55 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff8555;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#logoGradient)" opacity="0.1"/>
+  
+  <!-- Git branch icon with panic symbol -->
+  <g transform="translate(100, 100)">
+    <!-- Main branch line -->
+    <path d="M -60,0 Q -40,-20 -20,-20 Q 0,-20 20,-20 Q 40,-20 60,0" 
+          stroke="url(#logoGradient)" 
+          stroke-width="8" 
+          fill="none" 
+          stroke-linecap="round"
+          filter="url(#shadow)"/>
+    
+    <!-- Branch offshoot -->
+    <path d="M 0,-20 Q 10,-30 20,-30 Q 30,-30 40,-20" 
+          stroke="url(#logoGradient)" 
+          stroke-width="6" 
+          fill="none" 
+          stroke-linecap="round"
+          filter="url(#shadow)"/>
+    
+    <!-- Panic exclamation mark -->
+    <g transform="translate(0, 20)">
+      <!-- Exclamation dot -->
+      <circle cx="0" cy="-15" r="6" fill="url(#logoGradient)" filter="url(#shadow)"/>
+      <!-- Exclamation line -->
+      <rect x="-4" y="0" width="8" height="25" rx="4" fill="url(#logoGradient)" filter="url(#shadow)"/>
+    </g>
+    
+    <!-- Small commit nodes -->
+    <circle cx="-40" cy="-20" r="5" fill="url(#logoGradient)" filter="url(#shadow)"/>
+    <circle cx="0" cy="-20" r="5" fill="url(#logoGradient)" filter="url(#shadow)"/>
+    <circle cx="40" cy="-20" r="5" fill="url(#logoGradient)" filter="url(#shadow)"/>
+    <circle cx="20" cy="-30" r="4" fill="url(#logoGradient)" filter="url(#shadow)"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "name": "Git Panic",
+  "short_name": "Git Panic",
+  "description": "Big friendly buttons for common Git disasters",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#ff6b35",
+  "icons": [
+    {
+      "src": "/Gitpanic_Logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

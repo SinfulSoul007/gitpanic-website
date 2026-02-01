@@ -1,0 +1,128 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#141414;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff8555;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGradient)"/>
+  
+  <!-- Decorative grid pattern -->
+  <g opacity="0.05">
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="630" fill="url(#grid)"/>
+  </g>
+  
+  <!-- Logo area (left side) -->
+  <g transform="translate(100, 200)">
+    <!-- Logo circle background -->
+    <circle cx="100" cy="100" r="90" fill="url(#accentGradient)" opacity="0.15"/>
+    
+    <!-- Git branch icon -->
+    <g transform="translate(100, 100)">
+      <path d="M -60,0 Q -40,-20 -20,-20 Q 0,-20 20,-20 Q 40,-20 60,0" 
+            stroke="url(#accentGradient)" 
+            stroke-width="8" 
+            fill="none" 
+            stroke-linecap="round"
+            filter="url(#glow)"/>
+      
+      <path d="M 0,-20 Q 10,-30 20,-30 Q 30,-30 40,-20" 
+            stroke="url(#accentGradient)" 
+            stroke-width="6" 
+            fill="none" 
+            stroke-linecap="round"
+            filter="url(#glow)"/>
+      
+      <g transform="translate(0, 20)">
+        <circle cx="0" cy="-15" r="6" fill="url(#accentGradient)" filter="url(#glow)"/>
+        <rect x="-4" y="0" width="8" height="25" rx="4" fill="url(#accentGradient)" filter="url(#glow)"/>
+      </g>
+      
+      <circle cx="-40" cy="-20" r="5" fill="url(#accentGradient)" filter="url(#glow)"/>
+      <circle cx="0" cy="-20" r="5" fill="url(#accentGradient)" filter="url(#glow)"/>
+      <circle cx="40" cy="-20" r="5" fill="url(#accentGradient)" filter="url(#glow)"/>
+      <circle cx="20" cy="-30" r="4" fill="url(#accentGradient)" filter="url(#glow)"/>
+    </g>
+  </g>
+  
+  <!-- Text content (right side) -->
+  <g transform="translate(400, 0)">
+    <!-- Main title -->
+    <text x="0" y="180" font-family="Georgia, serif" font-size="96" font-weight="400" fill="#ffffff">
+      Git Panic
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="0" y="260" font-family="'JetBrains Mono', monospace" font-size="32" fill="#ff6b35">
+      Big friendly buttons for common Git disasters
+    </text>
+    
+    <!-- Description -->
+    <text x="0" y="340" font-family="'JetBrains Mono', monospace" font-size="24" fill="#a0a0a0" opacity="0.9">
+      Stop panicking. Start recovering.
+    </text>
+    
+    <!-- Features list -->
+    <g transform="translate(0, 400)">
+      <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="20" fill="#ffffff" opacity="0.8">
+        ✓ VS Code Extension
+      </text>
+      <text x="0" y="35" font-family="'JetBrains Mono', monospace" font-size="20" fill="#ffffff" opacity="0.8">
+        ✓ Command Line Interface
+      </text>
+      <text x="0" y="70" font-family="'JetBrains Mono', monospace" font-size="20" fill="#ffffff" opacity="0.8">
+        ✓ Homebrew Formula
+      </text>
+    </g>
+  </g>
+  
+  <!-- Terminal preview (bottom right) -->
+  <g transform="translate(700, 380)">
+    <!-- Terminal window -->
+    <rect x="0" y="0" width="400" height="200" rx="8" fill="#0a0a0a" stroke="#333" stroke-width="2"/>
+    
+    <!-- Terminal title bar -->
+    <rect x="0" y="0" width="400" height="30" rx="8" fill="#0a0a0a"/>
+    <circle cx="15" cy="15" r="5" fill="#3a3a3a"/>
+    <circle cx="35" cy="15" r="5" fill="#3a3a3a"/>
+    <circle cx="55" cy="15" r="5" fill="#3a3a3a"/>
+    <text x="200" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" fill="#505050">gitpanic</text>
+    
+    <!-- Terminal content -->
+    <g transform="translate(20, 50)">
+      <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="14" fill="#22c55e">
+        $ gitpanic
+      </text>
+      <text x="0" y="25" font-family="'JetBrains Mono', monospace" font-size="14" fill="#a0a0a0">
+        ✓ Repository status: clean
+      </text>
+      <text x="0" y="50" font-family="'JetBrains Mono', monospace" font-size="14" fill="#ff6b35">
+        → Undo Last Commit
+      </text>
+      <text x="0" y="75" font-family="'JetBrains Mono', monospace" font-size="14" fill="#ff6b35">
+        → Recover Deleted Branch
+      </text>
+      <text x="0" y="100" font-family="'JetBrains Mono', monospace" font-size="14" fill="#ff6b35">
+        → Fix Detached HEAD
+      </text>
+    </g>
+  </g>
+</svg>
